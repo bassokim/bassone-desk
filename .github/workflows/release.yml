@@ -1,6 +1,7 @@
 # Publishes a release for every releases/v<version>/ folder that has no release yet. Runs when
 # such files are pushed to main (or a version tag is pushed). The folder must hold the Windows
-# Setup, a SHA256SUMS list and NOTES.md; nothing is built or downloaded here.
+# Setup, a SHA256SUMS list and NOTES.md (v0.25+ also the screen package BASSONE-Desk-ui-<version>.pack,
+# which installed apps download to update their screen without installing); nothing is built here.
 name: Release
 on:
   push:
@@ -31,6 +32,6 @@ jobs:
             test -s "$d/BASSONE-Desk-$v-Setup-x64.exe"
             test -s "$d/NOTES.md"
             (cd "$d" && sha256sum -c SHA256SUMS)
-            gh release create "$tag" "$d"/*.exe "$d"/*.apk --target "$GITHUB_SHA" --title "BASSONE $tag" --notes-file "$d/NOTES.md" --latest
+            gh release create "$tag" "$d"/*.exe "$d"/*.apk "$d"/*.pack --target "$GITHUB_SHA" --title "BASSONE $tag" --notes-file "$d/NOTES.md" --latest
             echo "::notice::Published $tag"
           done
